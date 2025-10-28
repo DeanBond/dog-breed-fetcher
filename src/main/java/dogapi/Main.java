@@ -7,12 +7,21 @@ public class Main {
     public static void main(String[] args) {
         String breed = "hound";
         BreedFetcher breedFetcher = new CachingBreedFetcher(new BreedFetcherForLocalTesting());
-        int result = getNumberOfSubBreeds(breed, breedFetcher);
-        System.out.println(breed + " has " + result + " sub breeds");
+
+        try {
+            int result = getNumberOfSubBreeds(breed, breedFetcher);
+            System.out.println(breed + " has " + result + " sub breeds");
+        } catch (BreedFetcher.BreedNotFoundException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
 
         breed = "cat";
-        result = getNumberOfSubBreeds(breed, breedFetcher);
-        System.out.println(breed + " has " + result + " sub breeds");
+        try {
+            int result = getNumberOfSubBreeds(breed, breedFetcher);
+            System.out.println(breed + " has " + result + " sub breeds");
+        } catch (BreedFetcher.BreedNotFoundException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     /**
@@ -22,8 +31,10 @@ public class Main {
      * @param breedFetcher the breedFetcher to use
      * @return the number of sub breeds. Zero should be returned if there are no sub breeds
      * returned by the fetcher
+     * @throws BreedFetcher.BreedNotFoundException if the breed is not found
      */
-    public static int getNumberOfSubBreeds(String breed, BreedFetcher breedFetcher) {
+    public static int getNumberOfSubBreeds(String breed, BreedFetcher breedFetcher)
+            throws BreedFetcher.BreedNotFoundException {
         List<String> subBreeds = breedFetcher.getSubBreeds(breed);
 
         if (subBreeds == null) {

@@ -10,14 +10,20 @@ class MainTest {
     void getNumberOfSubBreedsValidBreed() {
         BreedFetcherForLocalTesting mock = new BreedFetcherForLocalTesting();
 
-        assertEquals(2, Main.getNumberOfSubBreeds("hound", mock));
+        try {
+            assertEquals(2, Main.getNumberOfSubBreeds("hound", mock));
+        } catch (BreedFetcher.BreedNotFoundException e) {
+            fail("Should not throw exception for valid breed");
+        }
     }
 
     @Test
     void getNumberOfSubBreedsInvalidBreed() {
         BreedFetcherForLocalTesting mock = new BreedFetcherForLocalTesting();
 
-        assertEquals(0, Main.getNumberOfSubBreeds("cat", mock));
+        assertThrows(BreedFetcher.BreedNotFoundException.class, () -> {
+            Main.getNumberOfSubBreeds("cat", mock);
+        });
     }
 
     @Test
